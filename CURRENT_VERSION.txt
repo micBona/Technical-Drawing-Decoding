@@ -1,0 +1,10 @@
+VERSIONE CORRENTE: v1.0-multi-rotation-2025-10-15
+
+Data ultima modifica: 2025-10-15
+
+Descrizione: Sistema OCR completo con multi-rotazione (0°, 90°, 180°, 270°)
+per rilevamento di testo orizzontale e verticale in disegni tecnici.
+
+Backup disponibile in: versions/v1.0-multi-rotation-2025-10-15/
+
+Per rollback vedere: ROLLBACK_INSTRUCTIONS.txt

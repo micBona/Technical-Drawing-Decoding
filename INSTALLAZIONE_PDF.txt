@@ -1,0 +1,34 @@
+INSTALLAZIONE SUPPORTO PDF
+===========================
+
+Per abilitare il supporto PDF nell'applicazione OCR, è necessario installare:
+
+1. LIBRERIA PYTHON pdf2image
+   Eseguire:
+   pip install pdf2image
+
+2. POPPLER (richiesto da pdf2image)
+
+   Per Windows:
+   - Scaricare Poppler per Windows da: https://github.com/oschwartz10612/poppler-windows/releases/
+   - Estrarre il file zip in una cartella (es: C:\Program Files\poppler)
+   - Aggiungere il percorso bin di Poppler alle variabili d'ambiente PATH
+     Esempio: C:\Program Files\poppler\Library\bin
+
+   OPPURE in alternativa:
+   - Usare winget: winget install poppler
+   - Usare chocolatey: choco install poppler
+
+   Per verificare l'installazione di Poppler, aprire un terminale e digitare:
+   pdftoppm -h
+
+   Se il comando funziona, Poppler è installato correttamente.
+
+3. INSTALLARE TUTTE LE DIPENDENZE
+   Dalla cartella del progetto, eseguire:
+   pip install -r requirements.txt
+
+IMPORTANTE:
+- Se Poppler non è installato, l'applicazione funzionerà comunque con le immagini
+- Il supporto PDF sarà disponibile solo dopo l'installazione di Poppler
+- In caso di errori PDF, verificare che Poppler sia nel PATH di sistema

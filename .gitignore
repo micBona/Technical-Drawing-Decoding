@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Flask
+instance/
+.webassets-cache
+
+# Uploads and temporary files
+uploads/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.gif
+*.bmp
+*.tiff
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Logs
+*.log
+
+# Model files (optional - comment out if you want to include them)
+classification/models/*.pth
+classification/models/*.pt
+
+# Version control
+versions/

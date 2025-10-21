@@ -1,0 +1,121 @@
+═══════════════════════════════════════════════════════════════
+  ISTRUZIONI PER ROLLBACK VERSIONI
+═══════════════════════════════════════════════════════════════
+
+VERSIONI DISPONIBILI:
+---------------------
+Le versioni backup sono salvate nella cartella "versions/"
+
+Struttura:
+versions/
+  └── v1.0-multi-rotation-2025-10-15/
+      ├── app.py
+      ├── script.js
+      ├── style.css
+      ├── index.html
+      ├── requirements.txt
+      └── VERSION.txt
+
+═══════════════════════════════════════════════════════════════
+COME FARE ROLLBACK
+═══════════════════════════════════════════════════════════════
+
+OPZIONE 1: Rollback Completo (Windows)
+---------------------------------------
+1. Apri terminale nella cartella del progetto
+2. Esegui i seguenti comandi:
+
+   copy "versions\v1.0-multi-rotation-2025-10-15\app.py" "app.py" /Y
+   copy "versions\v1.0-multi-rotation-2025-10-15\script.js" "static\script.js" /Y
+   copy "versions\v1.0-multi-rotation-2025-10-15\style.css" "static\style.css" /Y
+   copy "versions\v1.0-multi-rotation-2025-10-15\index.html" "templates\index.html" /Y
+   copy "versions\v1.0-multi-rotation-2025-10-15\requirements.txt" "requirements.txt" /Y
+
+3. Riavvia l'applicazione:
+   python app.py
+
+
+OPZIONE 2: Rollback Completo (Unix/Linux/Mac)
+----------------------------------------------
+1. Apri terminale nella cartella del progetto
+2. Esegui i seguenti comandi:
+
+   cp versions/v1.0-multi-rotation-2025-10-15/app.py ./app.py
+   cp versions/v1.0-multi-rotation-2025-10-15/script.js ./static/script.js
+   cp versions/v1.0-multi-rotation-2025-10-15/style.css ./static/style.css
+   cp versions/v1.0-multi-rotation-2025-10-15/index.html ./templates/index.html
+   cp versions/v1.0-multi-rotation-2025-10-15/requirements.txt ./requirements.txt
+
+3. Riavvia l'applicazione:
+   python app.py
+
+
+OPZIONE 3: Rollback Singolo File
+---------------------------------
+Se vuoi ripristinare solo un file specifico:
+
+Windows:
+   copy "versions\v1.0-multi-rotation-2025-10-15\app.py" "app.py" /Y
+
+Unix/Linux/Mac:
+   cp versions/v1.0-multi-rotation-2025-10-15/app.py ./app.py
+
+
+═══════════════════════════════════════════════════════════════
+CREARE UNA NUOVA VERSIONE
+═══════════════════════════════════════════════════════════════
+
+Prima di fare modifiche importanti, crea un backup:
+
+1. Crea nuova cartella versione:
+   mkdir versions/v1.1-descrizione-YYYY-MM-DD
+
+2. Copia i file correnti:
+   Windows:
+   copy app.py "versions\v1.1-descrizione-YYYY-MM-DD\app.py"
+   copy "static\script.js" "versions\v1.1-descrizione-YYYY-MM-DD\script.js"
+   copy "static\style.css" "versions\v1.1-descrizione-YYYY-MM-DD\style.css"
+   copy "templates\index.html" "versions\v1.1-descrizione-YYYY-MM-DD\index.html"
+   copy requirements.txt "versions\v1.1-descrizione-YYYY-MM-DD\requirements.txt"
+
+   Unix/Linux/Mac:
+   cp app.py versions/v1.1-descrizione-YYYY-MM-DD/app.py
+   cp static/script.js versions/v1.1-descrizione-YYYY-MM-DD/script.js
+   cp static/style.css versions/v1.1-descrizione-YYYY-MM-DD/style.css
+   cp templates/index.html versions/v1.1-descrizione-YYYY-MM-DD/index.html
+   cp requirements.txt versions/v1.1-descrizione-YYYY-MM-DD/requirements.txt
+
+3. Crea file VERSION.txt con le informazioni
+
+
+═══════════════════════════════════════════════════════════════
+NOTE IMPORTANTI
+═══════════════════════════════════════════════════════════════
+
+- SEMPRE fermare l'applicazione prima di fare rollback
+- Dopo il rollback, riavviare l'applicazione
+- Se hai modificato le dipendenze, esegui:
+  pip install -r requirements.txt
+
+- Le cartelle "uploads/" e "versions/" NON vengono sovrascritte
+  durante il rollback
+
+- Per vedere le differenze tra versioni, usa:
+  diff app.py versions/v1.0-multi-rotation-2025-10-15/app.py
+
+
+═══════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problema: L'applicazione non si avvia dopo il rollback
+Soluzione:
+1. Verifica che tutti i file siano stati copiati correttamente
+2. Controlla le dipendenze: pip install -r requirements.txt
+3. Verifica che Tesseract e Poppler siano installati
+
+Problema: Errori di sintassi dopo il rollback
+Soluzione:
+1. Assicurati di aver copiato i file dalla versione corretta
+2. Verifica che i file non siano corrotti
+3. Confronta con i file originali nella cartella versions/
